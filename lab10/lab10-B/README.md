@@ -15,7 +15,7 @@ A JavaFX window that starts empty (white). Every time the mouse enters the windo
 - Lambda expressions
 - `Pane` layout and `Circle` shapes
 
-![Screenshot](screenshot.png)
+![Screenshot](Screenshot.png)
 
 ## Run
 
