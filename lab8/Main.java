@@ -3,9 +3,9 @@ class BankAccount{
     private String account_number;
     private String account_holder;
     private float balance;
-    private boolean isOpen = true;
+    private boolean isOpen;
     
-    public BankAccount(String account_number,String account_holder,float balance){
+    public BankAccount( String account_number, String account_holder, float balance ){
         this.account_number = account_number;
         this.account_holder = account_holder;
         this.balance = balance;
@@ -17,31 +17,43 @@ class BankAccount{
     public void print(){
         System.out.println("The Account Number: " + account_number );
         System.out.println("The Account Holder: " + account_holder );
-        System.out.println("The Account Balance: " + balance );
-        System.out.println("Is the Account Open: " + balance );
+        System.out.println("The Account Balance: " + balance + " L.E");
+        System.out.println("Is the Account Open: " + isOpen );
     }
 
     public void deposit(float added){
-        if(added <= 0){
+        if(!isOpen){
+            throw new IllegalStateException("The Account is closed!");
+        }
+        else if(added <= 0){
             throw new IllegalArgumentException("No value added to make deposit! choose a valid one");
         }
         balance +=added; 
     }
     public void withdraw(float withdrawed){
+        if(!isOpen){
+            throw new IllegalStateException("The Account is closed!");
+        }
         if(withdrawed <= 0){
             throw new IllegalArgumentException("No value added to make withdraw! choose a valid one");
+        }
+        if(withdrawed > balance){
+            throw new IllegalArgumentException(" You cann't withdraw more than "+ balance +" L.E");
         }
         balance-= withdrawed;
     }
     public void close(){
         if(!isOpen){
-            throw new IllegalArgumentException("The Account is already closed");
+            throw new IllegalStateException("The Account is already closed");
+        }
+        if(balance>0){
+            throw new IllegalArgumentException("You cann't close an account before withdraw the money in balance!");
         }
         isOpen = false ;
     }
     public void reopen(){
         if (isOpen){
-            throw new IllegalArgumentException("The Account is already opened");
+            throw new IllegalStateException("The Account is already opened");
         }
         isOpen = true ;
     }
@@ -122,26 +134,26 @@ public class Main{
         do{
         try{
             System.out.print("Enter The First Integer: ");
-            n3 = sc.nextInt();
+            n3 = sc.nextDouble();
             done3 = true;
         }
         catch(InputMismatchException ex){
             System.out.println("Invalid Input!");
             sc.nextLine();
         }
-        }while(!done1);
+        }while(!done3);
 
         do{
         try{
             System.out.print("Enter The Second Integer: ");
-            n4 = sc.nextInt();
+            n4 = sc.nextDouble();
             done4 = true;
         }
         catch(InputMismatchException ex){
             System.out.println("Invalid Input!");
             sc.nextLine();
         }
-        }while(!done2);
+        }while(!done4);
         
         System.out.println("The Sum: "+ (n3 + n4));
         System.out.println("The Difference: " + (n3 - n4));
