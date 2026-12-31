@@ -47,7 +47,7 @@ class BankAccount{
             throw new IllegalStateException("The Account is already closed");
         }
         if(balance>0){
-            throw new IllegalArgumentException("You cann't close an account before withdraw the money in balance!");
+            throw new IllegalStateException("You cann't close an account before withdraw the money in balance!");
         }
         isOpen = false ;
     }
@@ -133,7 +133,7 @@ public class Main{
         System.out.println ("===================================="); 
         do{
         try{
-            System.out.print("Enter The First Integer: ");
+            System.out.print("Enter The First Double number: ");
             n3 = sc.nextDouble();
             done3 = true;
         }
@@ -145,7 +145,7 @@ public class Main{
 
         do{
         try{
-            System.out.print("Enter The Second Integer: ");
+            System.out.print("Enter The Second Double number: ");
             n4 = sc.nextDouble();
             done4 = true;
         }
@@ -173,39 +173,54 @@ acc1.print();
 acc2.print();
 // deposit
 System.out.println("Depositing 200 to acc1...");
-acc1.deposit(200f);
+try{acc1.deposit(200f);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
 acc1.print();
 // deposit
 System.out.println("Trying to deposit -50 to acc1...");
-acc1.deposit(-50f);
+try{acc1.deposit(-50f);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
 // withdrawal
 System.out.println("Withdrawing 100 from acc1...");
-acc1.withdraw(100f);
+try{acc1.withdraw(100f);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
+
 acc1.print();
 // withdrawal
 System.out.println("Trying to withdraw 10000 from acc1...");
-acc1.withdraw(10000f);
+try{acc1.withdraw(10000f);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
+
 // withdrawal
 System.out.println("Trying to withdraw -10 from acc1...");
-acc1.withdraw(-10f);
+try{acc1.withdraw(-10f);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
+
 // close
 System.out.println("Trying to close acc1...");
-acc1.close();
+try{acc1.close();}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
+
 // Withdraw
 float remaining = acc1.getBalance();
-acc1.withdraw(remaining);
+try{acc1.withdraw(remaining);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
 acc1.print();
 // close
 System.out.println("Closing acc1...");
-acc1.close();
+try{acc1.close();}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
 acc1.print();
 // Deposit to closed account
 System.out.println("Trying to deposit to closed acc1...");
-acc1.deposit(100f);
+try{acc1.deposit(100f);}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
+
 // Reopen account
 
 System.out.println("Reopening acc1...");
-acc1.reopen();
+try{acc1.reopen();}
+catch(IllegalArgumentException | IllegalStateException ex){System.out.println(ex.getMessage());}
 acc1.print();
 // Final state
 System.out.println("=== Final Account States ===");
